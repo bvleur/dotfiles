@@ -91,13 +91,25 @@ brew "xcbeautify"    # readable xcodebuild output
 
 # === Mac App Store ===
 # Log in to the App Store first; installs apps associated with your Apple ID.
+# Apps must already be "purchased" (even free ones) on that Apple ID; `mas` cannot buy them.
 mas "Keynote",                    id: 361285480
 mas "Numbers",                    id: 361304891
 mas "Pages",                      id: 361309726
 mas "1Password for Safari",       id: 1569813296
-mas "Reeder",                     id: 1529448980
+mas "Reeder",                     id: 1529448980   # Reeder Classic (v5)
+mas "Reeder (new)",               id: 6475002485   # the new Reeder (2024)
 #mas "Slack",                     id: 803453959
 mas "Amphetamine",                id: 937984704
+mas "WhatsApp",                   id: 310633997
+mas "The Unarchiver",             id: 425424353
+mas "WeatherPro",                 id: 966486618
 {{- if get . "vpn" }}
 mas "WireGuard",                  id: 1451685025   # menu bar VPN client; config: run `vpn-config`, see `help vpn`
+{{- end }}
+{{- if eq .purpose "home" }}
+# home only
+mas "Duplicate File Finder",      id: 1032755628
+mas "Paprika Recipe Manager 3",   id: 1303222628
+mas "TrashMe 3",                  id: 1490879410
+mas "DaisyDisk",                  id: 411643860
 {{- end }}
