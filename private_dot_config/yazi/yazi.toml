@@ -12,7 +12,9 @@ zed = [
   { run = 'open -a Zed "$@"', desc = "Zed", orphan = true, for = "macos" },
 ]
 edit = [
-  { run = '${EDITOR:-nvim} "$@"', desc = "$EDITOR", block = true, for = "unix" },
+  # `%s` (not `"$@"`): bulk rename (`r` on a selection) splats its temp file into `run` and passes no positional args,
+  # so with `"$@"` the editor started without a file and showed an empty buffer
+  { run = '${EDITOR:-nvim} %s', desc = "$EDITOR", block = true, for = "unix" },
 ]
 
 [open]
