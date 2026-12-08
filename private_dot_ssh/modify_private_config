@@ -1,0 +1,11 @@
+#!/bin/sh
+# Keeps ~/.ssh/config yours: chezmoi only makes sure the Include line is there.
+# Shared hosts live in ~/.ssh/config.d/ (managed); machine-local hosts can stay in ~/.ssh/config.
+# `Include` must come before the first Host/Match block, so it is added at the top.
+include='Include ~/.ssh/config.d/*'
+config=$(cat)
+if printf '%s\n' "$config" | grep -qxF "$include"; then
+  printf '%s\n' "$config"
+else
+  printf '# Added by chezmoi: shared hosts\n%s\n\n%s\n' "$include" "$config"
+fi
