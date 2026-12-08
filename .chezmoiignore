@@ -8,5 +8,4 @@ install.sh
 {{ if .server }}
 # The mini does not need an alias to itself
 .ssh/config
-.ssh/config.d
 {{ end }}
