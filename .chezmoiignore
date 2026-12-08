@@ -4,3 +4,8 @@
 README.md
 CLAUDE.md
 install.sh
+
+{{ if .server }}
+# The mini does not need an alias to itself
+.ssh/config
+{{ end }}

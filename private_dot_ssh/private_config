@@ -1,0 +1,8 @@
+# Managed by chezmoi: shared hosts only. Machine-specific ssh config goes in separate files in
+# ~/.ssh/config.d/ (not managed by chezmoi, so never overwritten). Include must come before any Host block.
+Include ~/.ssh/config.d/*
+
+# Mac mini at home (reachable from elsewhere through the UniFi WireGuard VPN)
+Host mini
+    HostName 192.168.1.2
+    User bvleur

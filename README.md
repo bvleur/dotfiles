@@ -31,6 +31,8 @@ Some configuration is machine-specific, controlled by the `purpose` variable. `c
 
 On a `home` machine `chezmoi init` also asks `server` (yes/no). `server = true` adds server / remote-build extras on top of home (`tmux`, `xcodes`, `xcbeautify`, plus a `sudo` script that disables sleep, enables SSH, checks that Screen Sharing is on and prints the manual steps: Xcode via `xcodes`, `gh auth login`); everything else stays identical. It is always `false` for `bol`. Change an answer later with `chezmoi init --prompt`.
 
+SSH: `~/.ssh/config` is fully managed (currently only `mini` → `ssh mini`); add shared hosts there. Machine-specific config goes in separate files in `~/.ssh/config.d/` (included, not managed by chezmoi). Not applied on the server itself.
+
 On every machine that is not a server, `chezmoi init` also asks `vpn` (yes/no, default no). `vpn = true` installs the WireGuard app (Mac App Store). The client config for the home network is not a chezmoi-managed file: `vpn-config` writes `~/.config/wireguard/rozemarijn.conf` from 1Password (item `WireGuard Rozemarijn`, vault `Private`, account `vleur.1password.com`), so `chezmoi apply` never depends on 1Password. Fill the item from the `.conf` that UniFi generates with `wg-to-1password [-m machine] <file.conf> [home-subnet]`. `help vpn` in the shell shows the whole setup and daily use.
 
 ---
